@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Model](https://img.shields.io/badge/Backbone-Qwen2.5--Omni-7C3AED.svg)](https://github.com/QwenLM/Qwen2.5-Omni)
-[![Code](https://img.shields.io/badge/Code-GitHub-181717.svg)](https://github.com/Yiming1120/Omni-Prune)
+[![Code](https://img.shields.io/badge/Code-GitHub-181717.svg)](https://github.com/kimberlyii/Omni-Prune)
 
 </div>
 
@@ -103,7 +103,7 @@ The current implementation expects an NVIDIA GPU and has been tested with
 Python 3.10, PyTorch, Transformers, and FlashAttention.
 
 ```bash
-git clone https://github.com/Yiming1120/Omni-Prune.git
+git clone https://github.com/kimberlyii/Omni-Prune.git
 cd Omni-Prune
 
 conda create -n omniprune python=3.10 -y
@@ -116,9 +116,6 @@ pip install -e qwen-omni-utils
 
 **Model weights:** [Qwen2.5-Omni-7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B)
 · [Qwen2.5-Omni-3B](https://huggingface.co/Qwen/Qwen2.5-Omni-3B)
-
-Model weights are hosted by Qwen on Hugging Face and are not included in this
-repository.
 
 ## 🚀 Quick Start
 
