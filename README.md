@@ -9,25 +9,32 @@
 [![Model](https://img.shields.io/badge/Backbone-Qwen2.5--Omni-7C3AED.svg)](https://github.com/QwenLM/Qwen2.5-Omni)
 [![Code](https://img.shields.io/badge/Code-GitHub-181717.svg)](https://github.com/Yiming1120/Omni-Prune)
 
-**Yiming Zhong · Chang Nie · Caifeng Shan**<br>
-Nanjing University
-
 </div>
 
-Omni-Prune is a **training-free, query-aware token pruning framework** for
-omnimodal large language models. It jointly reasons over text, audio, and video
-to remove redundant tokens before LLM prefill while preserving task-relevant
-cross-modal evidence.
-
-At only **35% token retention**, Omni-Prune preserves **99.0%** of the
-full-token accuracy on Qwen2.5-Omni-7B while delivering up to **3.25× faster
-prefill** and reducing peak GPU memory by **6.4 GB**.
+Omnimodal large language models (OmniLLMs) are rapidly extending multimodal
+reasoning to cover synchronized audio and video. However, the resulting
+audio-video token sequences are long, leading to high prefill latency and GPU
+memory usage at inference time. Existing token pruning methods, designed mainly
+for vision-only inputs, miss both the cross-modal links between audio and video
+and the user query that decides which content matters. To bridge this gap, we
+present **Omni-Prune**, a training-free, query-aware audio-visual token pruning
+framework that jointly removes redundancy from both modalities while keeping
+task-relevant cross-modal evidence. Specifically, Omni-Prune first splits the
+token sequence into adaptive time windows placed at audio saliency peaks, then
+scores audio and video tokens on a single scale that combines encoder attention
+with text-query relevance, and pairs related audio-video tokens so that they are
+kept together. Within each window, a final K-medoids step then selects a few
+representative tokens, adding diverse cues that score-based selection alone
+would miss. Extensive experiments demonstrate that Omni-Prune outperforms
+established baseline methods, delivering up to **3.25×** prefill speedup and
+**1.3×** memory reduction while retaining over **99%** of full-model
+performance.
 
 <p align="center">
   <img src="assets/teaser.png" width="100%" alt="Comparison of token-pruning paradigms">
 </p>
 
-## Highlights
+## ✨ Highlights
 
 - **Query-aware unified pruning** — text-query relevance participates directly
   in audio-video token selection.
@@ -42,7 +49,7 @@ prefill** and reducing peak GPU memory by **6.4 GB**.
 - **Strong efficiency–accuracy trade-off** — evaluated on five omnimodal video
   benchmarks with Qwen2.5-Omni-3B and 7B.
 
-## Method
+## 🧠 Method
 
 <p align="center">
   <img src="assets/architecture.png" width="100%" alt="Omni-Prune architecture">
@@ -60,13 +67,13 @@ audio-video sequence:
 4. **Diversity recovery:** select residual medoids to preserve coverage of
    underrepresented content.
 
-## Results
+## 📊 Results
 
 <p align="center">
   <img src="assets/results_radar.png" width="78%" alt="Results on five omnimodal benchmarks">
 </p>
 
-### Accuracy retention
+### 🎯 Accuracy Retention
 
 | Backbone | Retained tokens | Daily-Omni | WorldSense | VideoMME | OmniVideoBench | FutureOmni | Normalized avg. |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -77,7 +84,7 @@ audio-video sequence:
 | **Omni-Prune 3B** | **45%** | **58.8** | **45.9** | **63.3** | **32.6** | **47.0** | **98.6%** |
 | **Omni-Prune 3B** | **35%** | **58.5** | **45.4** | **62.9** | **31.6** | **46.9** | **97.5%** |
 
-### Efficiency on Daily-Omni
+### ⚡ Efficiency on Daily-Omni
 
 Measured on a single NVIDIA A6000 with FlashAttention enabled:
 
@@ -90,7 +97,7 @@ Measured on a single NVIDIA A6000 with FlashAttention enabled:
 | 3B | Omni-Prune (45%) | 12.9 GB | 175 ms | 3.24× |
 | **3B** | **Omni-Prune (35%)** | **12.8 GB** | **156 ms** | **3.63×** |
 
-## Installation
+## 🛠️ Installation
 
 The current implementation expects an NVIDIA GPU and has been tested with
 Python 3.10, PyTorch, Transformers, and FlashAttention.
@@ -107,10 +114,13 @@ pip install flash-attn --no-build-isolation
 pip install -e qwen-omni-utils
 ```
 
-Download a Qwen2.5-Omni checkpoint separately; model weights are not included
-in this repository.
+**Model weights:** [Qwen2.5-Omni-7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B)
+· [Qwen2.5-Omni-3B](https://huggingface.co/Qwen/Qwen2.5-Omni-3B)
 
-## Quick Start
+Model weights are hosted by Qwen on Hugging Face and are not included in this
+repository.
+
+## 🚀 Quick Start
 
 Import the patched model class and set the audio-video keep ratio:
 
@@ -138,7 +148,7 @@ model.thinker.nframes = videos[0].shape[0]
 
 Setting `model.thinker.keep_ratio = None` disables pruning.
 
-## Evaluation
+## 🧪 Evaluation
 
 Five benchmark entry points are provided:
 
@@ -175,7 +185,7 @@ them into `evaluation_results.json` and `accuracy_metrics.json`.
 > `DATA_PATH`, `VIDEO_ROOT`, or the corresponding dataset variables before
 > running a benchmark.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 Omni-Prune/
@@ -189,12 +199,12 @@ Omni-Prune/
 └── README.md
 ```
 
-## Citation
+## 📝 Citation
 
 The arXiv identifier and BibTeX entry will be added after the paper is
 released.
 
-## Acknowledgements
+## 🙏 Acknowledgements
 
 This project builds on
 [Qwen2.5-Omni](https://github.com/QwenLM/Qwen2.5-Omni),
@@ -204,6 +214,6 @@ and the Qwen2.5-Omni implementation in
 The corresponding upstream copyright and attribution notices are retained in
 the derived source files.
 
-## License
+## 📄 License
 
 This project is released under the [Apache License 2.0](LICENSE).
